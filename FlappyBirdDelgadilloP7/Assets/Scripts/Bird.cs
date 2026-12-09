@@ -24,7 +24,7 @@ public class Bird : MonoBehaviour
     {
         if (isDead == false)
         {
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
             {
                 rb2d.velocity = Vector2.zero;
                 rb2d.AddForce(new Vector2(0, upForce));
@@ -37,5 +37,7 @@ public class Bird : MonoBehaviour
     {
         isDead = true;
         anim.SetTrigger("Dead");
+
+        GameControl.instance.BirdDied();
     }
 }
