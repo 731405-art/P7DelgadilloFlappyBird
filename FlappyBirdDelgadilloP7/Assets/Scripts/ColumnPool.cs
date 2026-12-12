@@ -15,7 +15,7 @@ public class ColumnPool : MonoBehaviour
     public float columnMax = 3.5f;
 
 
-    private GaneObject[] columns;
+    private GameObject[] columns;
 
     private Vector2 objectPoolPosition = new Vector2(-15f, -25f);
 
@@ -30,7 +30,7 @@ public class ColumnPool : MonoBehaviour
     void Start()
     {
         columns = new GameObject[collumnPoolSize];
-            for (int i = 0; i < collumnPoolSize; i++
+            for (int i = 0; i < collumnPoolSize; i++)
         { 
             columns[i] = Instantiate(columnPrefab, objectPoolPosition, Quaternion.identity);
         }
@@ -39,6 +39,17 @@ public class ColumnPool : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        timeSinceLastSpawned += Time.deltaTime;
+        if (GameControl.instance.gameOver == false && timeSinceLastSpawned >= spawnRate)
+        {
+            timeSinceLastSpawned = 0;
+            float spawnYPosition = Random.Range(columnMin, columnMax);
+            columns[currentColumn].transform.position = new Vector2(spawnXPosition, spawnYPosition);
+            currentColumn++;
+            if (currentColumn >= collumnPoolSize)
+            {
+                currentColumn = 0;
+            }
+        }
     }
 }

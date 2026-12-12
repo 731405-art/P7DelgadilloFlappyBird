@@ -17,6 +17,10 @@ public class GameControl : MonoBehaviour
 
     public Text scoreText;
 
+    public AudioClip scoreSound;
+
+    AudioSource audioSource;
+
     void Awake()
     {
         if (instance == null)
@@ -35,7 +39,7 @@ public class GameControl : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -54,6 +58,7 @@ public class GameControl : MonoBehaviour
             return;
         score++;
         scoreText.text = "Score: " + score.ToString();
+        audioSource.PlayOneShot(scoreSound);    
     }
 
 
